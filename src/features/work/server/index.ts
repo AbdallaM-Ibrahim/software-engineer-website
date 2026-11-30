@@ -4,6 +4,7 @@ import { cachedRead } from "@/shared/cms/cached-read";
 import { getPayloadClient } from "@/shared/cms/payload";
 import { DEFAULT_LOCALE } from "@/shared/site";
 
+import { sanitizeCaseStudyForPublic } from "../model/seo";
 import { CASE_STUDIES_TAG, TESTIMONIALS_TAG } from "../model/tags";
 
 export const getCaseStudies = cachedRead(
@@ -22,7 +23,7 @@ export const getCaseStudies = cachedRead(
       draft,
       overrideAccess: draft,
     });
-    return res.docs;
+    return res.docs.map(sanitizeCaseStudyForPublic);
   },
 );
 

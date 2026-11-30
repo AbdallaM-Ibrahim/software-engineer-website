@@ -1,10 +1,35 @@
 import "server-only";
 
+import {
+  isSeoEligibleCaseStudy,
+  sanitizeCaseStudyForPublic,
+} from "@/features/work/model";
 import { cachedRead, cachedReadBy } from "@/shared/cms/cached-read";
 import { getPayloadClient } from "@/shared/cms/payload";
 import { DEFAULT_LOCALE, type Locale } from "@/shared/site";
 
+import type { Service } from "../model";
 import { SERVICES_TAG } from "../model/tags";
+
+/**
+ * Drops case studies marked `excludeFromSeo` from a service's populated proof
+ * list so SEO landing pages — and Client Components like ContactForm that
+ * receive `Service` objects — never emit their names or URLs in HTML or RSC
+ * payloads.
+ */
+function sanitizeServiceCaseStudies(service: Service): Service {
+  if (!service.relatedCaseStudies) return service;
+  return {
+    ...service,
+    relatedCaseStudies: service.relatedCaseStudies
+      .filter(
+        (item) => typeof item === "string" || isSeoEligibleCaseStudy(item),
+      )
+      .map((item) =>
+        typeof item === "string" ? item : sanitizeCaseStudyForPublic(item),
+      ),
+  };
+}
 
 export const getServices = cachedRead(
   SERVICES_TAG,
@@ -24,7 +49,7 @@ export const getServices = cachedRead(
       // otherwise, so this is what makes the collection's draft filter apply.
       overrideAccess: draft,
     });
-    return res.docs;
+    return res.docs.map(sanitizeServiceCaseStudies);
   },
 );
 
@@ -50,7 +75,8 @@ export async function getServiceBySlug(
         draft,
         overrideAccess: draft,
       });
-      return res.docs[0] ?? null;
+      const doc = res.docs[0];
+      return doc ? sanitizeServiceCaseStudies(doc) : null;
     },
     draft,
   );

@@ -30,7 +30,11 @@ import {
   type JSXConvertersFunction,
   RichText,
 } from "@payloadcms/richtext-lexical/react";
-import type { CaseStudy } from "@/features/work/model";
+import {
+  type CaseStudy,
+  isSeoEligibleCaseStudy,
+  sanitizeCaseStudyForPublic,
+} from "@/features/work/model";
 
 /**
  * A single service landing page at /services/<slug>.
@@ -61,9 +65,10 @@ export async function ServicePage({
   const heroUrl = mediaUrl(heroImage);
   const heroDims = mediaSize(heroImage);
 
-  const related = (service.relatedCaseStudies ?? []).filter(
-    (c): c is CaseStudy => typeof c === "object" && c !== null,
-  );
+  const related = (service.relatedCaseStudies ?? [])
+    .filter((c): c is CaseStudy => typeof c === "object" && c !== null)
+    .filter(isSeoEligibleCaseStudy)
+    .map(sanitizeCaseStudyForPublic);
   const faq = service.faq ?? [];
 
   // The contents list the authored h2s plus the sections this page adds itself,

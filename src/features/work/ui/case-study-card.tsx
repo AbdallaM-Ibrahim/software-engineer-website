@@ -66,6 +66,7 @@ export function CaseStudyCard({
   const staticShot = study.slug ? `/case-studies/${study.slug}.jpg` : null;
   const name = study.shortName || study.title;
   const metric = study.metric;
+  const externalLink = study.excludeFromSeo ? null : study.link;
   // Uploads and static screenshots both go through next/image now: the CMS
   // host is declared in next.config's remotePatterns, so there is no longer a
   // reason to fall back to a bare <img> that ships no dimensions and shifts the
@@ -137,9 +138,13 @@ export function CaseStudyCard({
                 <ArrowUpRight className="size-4 rtl:-scale-x-100" />
               </Button>
             </DialogTrigger>
-            {study.link ? (
+            {externalLink ? (
               <Button asChild size="sm" variant="ghost">
-                <a href={study.link} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={externalLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {t.visit} <ExternalLink className="size-3.5" />
                 </a>
               </Button>
@@ -151,16 +156,16 @@ export function CaseStudyCard({
       <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="font-display">{study.title}</DialogTitle>
-          {study.link ? (
+          {externalLink ? (
             <DialogDescription asChild>
               <a
-                href={study.link}
+                href={externalLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary inline-flex w-fit items-center gap-1 font-mono text-xs hover:underline"
                 dir="ltr"
               >
-                {study.link.replace(/^https?:\/\//, "").replace(/\/$/, "")}
+                {externalLink.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                 <ExternalLink className="size-3.5" />
               </a>
             </DialogDescription>

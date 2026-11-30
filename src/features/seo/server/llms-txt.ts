@@ -1,5 +1,6 @@
 import { getServices } from "@/features/services/server";
 import { getProfile } from "@/features/profile/server";
+import { isSeoEligibleCaseStudy } from "@/features/work/model";
 import { getCaseStudies } from "@/features/work/server";
 import { absoluteUrl } from "@/shared/site";
 
@@ -47,7 +48,9 @@ export async function GET() {
     out += "\n";
   }
 
-  const withMetrics = caseStudies.filter((c) => c.metric?.value);
+  const withMetrics = caseStudies.filter(
+    (c) => isSeoEligibleCaseStudy(c) && c.metric?.value,
+  );
   if (withMetrics.length > 0) {
     out += "## Selected results\n\n";
     for (const study of withMetrics) {

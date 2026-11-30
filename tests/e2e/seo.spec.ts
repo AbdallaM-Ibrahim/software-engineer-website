@@ -51,10 +51,14 @@ test.describe("SEO — always on", () => {
     }
   });
 
-  test("llms.txt is served as plain text", async ({ request }) => {
+  test("llms.txt is served as plain text and omits SEO-excluded projects", async ({
+    request,
+  }) => {
     const res = await request.get("/llms.txt");
     expect(res.ok()).toBe(true);
     expect(res.headers()["content-type"]).toContain("text/plain");
+    const body = await res.text();
+    expect(body.toLowerCase()).not.toContain("westbazaar");
   });
 
   test("sitemap advertises hreflang alternates", async ({ request }) => {
@@ -112,6 +116,21 @@ test.describe("SEO — home", () => {
     // No self-authored reviews — ineligible for rich results, manual-action risk.
     expect(types).not.toContain("Review");
     expect(types).not.toContain("AggregateRating");
+
+    // Excluded projects stay out of JSON-LD so Search Console does not link domains.
+    const profilePage = nodes.find((n) => n["@type"] === "ProfilePage");
+    expect(JSON.stringify(profilePage).toLowerCase()).not.toContain(
+      "westbazaar",
+    );
+  });
+
+  test("SEO-excluded project has no outbound link or domain URL in home HTML", async ({
+    page,
+    request,
+  }) => {
+    await expect(page.locator('a[href*="westbazaar" i]')).toHaveCount(0);
+    const html = await (await request.get("/")).text();
+    expect(html.toLowerCase()).not.toContain("westbazaar.com");
   });
 
   test("og:image is declared with an absolute URL and dimensions", async ({
@@ -171,6 +190,21 @@ test.describe("SEO — services", () => {
     expect(service.provider).toBeTruthy();
     // provider references the Person node by @id rather than duplicating it.
     expect(service.provider["@id"]).toContain("#person");
+  });
+
+  test("service landing pages omit SEO-excluded projects", async ({
+    request,
+  }) => {
+    for (const path of [
+      "/services/payment-integration",
+      "/services/process-automation",
+      "/services/web-development",
+    ]) {
+      const res = await request.get(path);
+      if (!res.ok()) continue;
+      const html = await res.text();
+      expect(html.toLowerCase()).not.toContain("westbazaar");
+    }
   });
 });
 

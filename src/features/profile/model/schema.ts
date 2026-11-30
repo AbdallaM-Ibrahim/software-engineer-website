@@ -1,7 +1,7 @@
 import { type Node, clean } from "@/features/seo/model";
 import { mediaUrl } from "@/shared/cms/media";
 import { type Locale, absoluteUrl } from "@/shared/site";
-import type { CaseStudy } from "@/features/work/model";
+import { type CaseStudy, isSeoEligibleCaseStudy } from "@/features/work/model";
 import type { Education, Experience, Skill } from "@/features/resume/model";
 import type { Profile } from "./types";
 
@@ -121,7 +121,9 @@ export function buildProfilePage({
     dateModified: profile.updatedAt ?? undefined,
     // The work is listed here rather than as standalone CreativeWork pages —
     // the case studies live in a dialog on this page, not at their own URLs.
-    about: caseStudies.map((study) =>
+    // Projects marked `excludeFromSeo` stay out of structured data so search
+    // engines don't link this site to the client's domain.
+    about: caseStudies.filter(isSeoEligibleCaseStudy).map((study) =>
       clean({
         "@type": "CreativeWork",
         name: study.shortName || study.title,

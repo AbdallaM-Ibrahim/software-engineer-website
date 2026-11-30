@@ -52,6 +52,17 @@ export const CaseStudies: CollectionConfig = {
       },
     },
     {
+      name: "excludeFromSeo",
+      type: "checkbox",
+      defaultValue: false,
+      label: "Exclude from SEO",
+      admin: {
+        position: "sidebar",
+        description:
+          "Keeps this project out of JSON-LD, /llms.txt, service landing pages, and omits its outbound link so search engines and the client's Search Console don't associate it with this site.",
+      },
+    },
+    {
       name: "title",
       type: "text",
       required: true,

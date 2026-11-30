@@ -270,6 +270,10 @@ export interface CaseStudy {
    * Lower numbers appear first.
    */
   order?: number | null;
+  /**
+   * Keeps this project out of JSON-LD, /llms.txt, service landing pages, and omits its outbound link so search engines and the client's Search Console don't associate it with this site.
+   */
+  excludeFromSeo?: boolean | null;
   title: string;
   /**
    * Product name on its own, without the descriptor in brackets — used on cards and in the hero metric strip.
@@ -787,6 +791,7 @@ export interface EducationSelect<T extends boolean = true> {
  */
 export interface CaseStudiesSelect<T extends boolean = true> {
   order?: T;
+  excludeFromSeo?: T;
   title?: T;
   shortName?: T;
   slug?: T;

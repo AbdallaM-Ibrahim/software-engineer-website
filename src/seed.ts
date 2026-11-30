@@ -73,7 +73,7 @@ const SERVICES: {
       "Fast, reliable checkout — Stripe, Paymob, Apple Pay, Google Pay and PayPal.",
     description:
       "I implement fast, reliable payment systems that encourage customer purchases and remove manual tracking — from card gateways to Apple Pay, Google Pay, PayPal and crypto, with the reconciliation that keeps the books honest.",
-    relatedCaseStudySlugs: ["easygo", "westbazaar"],
+    relatedCaseStudySlugs: ["easygo"],
   },
   {
     icon: "automation",
@@ -84,7 +84,7 @@ const SERVICES: {
       "Server solutions and internal tools that take repetitive work off your team.",
     description:
       "I set up server solutions and internal tools that handle repetitive daily work — imports, syncs, notifications, back-office flows — freeing your team to focus on growth instead of copy-paste.",
-    relatedCaseStudySlugs: ["westbazaar"],
+    relatedCaseStudySlugs: [],
   },
   {
     icon: "code",
@@ -95,7 +95,7 @@ const SERVICES: {
       "Websites and platforms that connect you to customers and open new sales.",
     description:
       "I design and build web platforms that connect you directly to your customers and open new doors for sales — from marketing sites to full e-commerce and booking systems, built to scale.",
-    relatedCaseStudySlugs: ["westbazaar", "easygo", "jobsolv"],
+    relatedCaseStudySlugs: ["easygo", "jobsolv"],
   },
   {
     icon: "data",
@@ -149,6 +149,7 @@ const CASE_META: Record<
   {
     shortName: string;
     slug: string;
+    excludeFromSeo?: boolean;
     metric: {
       before?: string;
       value: string;
@@ -160,6 +161,7 @@ const CASE_META: Record<
   "https://www.westbazaar.com": {
     shortName: "Westbazaar",
     slug: "westbazaar",
+    excludeFromSeo: true,
     metric: {
       before: "200",
       value: "13,000",
@@ -318,6 +320,7 @@ const seed = async () => {
           // as a draft and never reaches the live page.
           _status: "published",
           order: i,
+          excludeFromSeo: meta?.excludeFromSeo ?? false,
           title: c.title,
           shortName: meta?.shortName,
           slug: meta?.slug,
