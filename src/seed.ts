@@ -31,7 +31,7 @@ type PortfolioJson = {
   }>;
   case_studies: Array<{
     title: string;
-    link: string;
+    link?: string | null;
     star_factors: {
       situation: string;
       task: string;
@@ -73,7 +73,7 @@ const SERVICES: {
       "Fast, reliable checkout — Stripe, Paymob, Apple Pay, Google Pay and PayPal.",
     description:
       "I implement fast, reliable payment systems that encourage customer purchases and remove manual tracking — from card gateways to Apple Pay, Google Pay, PayPal and crypto, with the reconciliation that keeps the books honest.",
-    relatedCaseStudySlugs: ["easygo"],
+    relatedCaseStudySlugs: ["dubai-property-rental", "global-ecommerce"],
   },
   {
     icon: "automation",
@@ -84,7 +84,7 @@ const SERVICES: {
       "Server solutions and internal tools that take repetitive work off your team.",
     description:
       "I set up server solutions and internal tools that handle repetitive daily work — imports, syncs, notifications, back-office flows — freeing your team to focus on growth instead of copy-paste.",
-    relatedCaseStudySlugs: [],
+    relatedCaseStudySlugs: ["global-ecommerce"],
   },
   {
     icon: "code",
@@ -95,7 +95,11 @@ const SERVICES: {
       "Websites and platforms that connect you to customers and open new sales.",
     description:
       "I design and build web platforms that connect you directly to your customers and open new doors for sales — from marketing sites to full e-commerce and booking systems, built to scale.",
-    relatedCaseStudySlugs: ["easygo", "jobsolv"],
+    relatedCaseStudySlugs: [
+      "global-ecommerce",
+      "dubai-property-rental",
+      "jobsolv",
+    ],
   },
   {
     icon: "data",
@@ -142,12 +146,13 @@ const TECH_STACK: {
 // Testimonials section hides itself until real ones are added in /admin.
 
 // Presentation metadata that isn't derivable from portofolio.json. Keyed by the
-// case study's live URL so reordering the JSON can't misalign it. Each headline
-// metric is lifted verbatim from that project's own result bullets.
+// case study's English title so reordering the JSON (or clearing an NDA link)
+// can't misalign it. Each headline metric is lifted verbatim from that
+// project's own result bullets.
 const CASE_META: Record<
   string,
   {
-    shortName: string;
+    shortName?: string | null;
     slug: string;
     excludeFromSeo?: boolean;
     metric: {
@@ -158,10 +163,9 @@ const CASE_META: Record<
     };
   }
 > = {
-  "https://www.westbazaar.com": {
-    shortName: "Westbazaar",
-    slug: "westbazaar",
-    excludeFromSeo: true,
+  "Global E-Commerce Platform": {
+    shortName: null,
+    slug: "global-ecommerce",
     metric: {
       before: "200",
       value: "13,000",
@@ -169,7 +173,7 @@ const CASE_META: Record<
       label: "product imports / day",
     },
   },
-  "https://jobsolv.com/": {
+  "JobSolv (Intelligent Recruitment Platform)": {
     shortName: "JobSolv",
     slug: "jobsolv",
     metric: {
@@ -178,9 +182,9 @@ const CASE_META: Record<
       label: "recruitment cycle time",
     },
   },
-  "https://easygoholidayhomes.com": {
-    shortName: "EasyGo Holiday Homes",
-    slug: "easygo",
+  "Dubai Property Rental Platform": {
+    shortName: null,
+    slug: "dubai-property-rental",
     metric: {
       value: "80%",
       direction: "up",
@@ -306,10 +310,10 @@ const seed = async () => {
   // string | number, so they are narrowed back here for the relationship field.
   const caseStudyIdBySlug = new Map<string, string>();
   for (const [i, c] of json.case_studies.entries()) {
-    const meta = CASE_META[c.link];
+    const meta = CASE_META[c.title];
     if (!meta) {
       payload.logger.warn(
-        `No CASE_META entry for ${c.link} — seeding without metric or screenshot.`,
+        `No CASE_META entry for ${c.title} — seeding without metric or screenshot.`,
       );
     }
     const created = await withRetry(() =>
@@ -322,9 +326,9 @@ const seed = async () => {
           order: i,
           excludeFromSeo: meta?.excludeFromSeo ?? false,
           title: c.title,
-          shortName: meta?.shortName,
+          shortName: meta?.shortName ?? undefined,
           slug: meta?.slug,
-          link: c.link,
+          link: c.link ?? undefined,
           metric: meta?.metric,
           star: {
             situation: c.star_factors.situation.trim(),

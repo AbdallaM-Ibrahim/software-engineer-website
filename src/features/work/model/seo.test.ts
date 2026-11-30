@@ -32,7 +32,7 @@ describe("isSeoEligibleCaseStudy", () => {
 describe("sanitizeCaseStudyForPublic", () => {
   test("keeps link intact for SEO-eligible studies", () => {
     const study = makeCaseStudy({
-      link: "https://easygoholidayhomes.com",
+      link: "https://public.example",
       excludeFromSeo: false,
     });
     expect(sanitizeCaseStudyForPublic(study)).toBe(study);
@@ -40,13 +40,13 @@ describe("sanitizeCaseStudyForPublic", () => {
 
   test("strips link while preserving portfolio copy for excluded studies", () => {
     const study = makeCaseStudy({
-      shortName: "Westbazaar",
-      link: "https://www.westbazaar.com",
+      shortName: "Confidential Client",
+      link: "https://confidential.example",
       excludeFromSeo: true,
     });
     const sanitized = sanitizeCaseStudyForPublic(study);
     expect(sanitized.link).toBeNull();
-    expect(sanitized.shortName).toBe("Westbazaar");
+    expect(sanitized.shortName).toBe("Confidential Client");
     expect(sanitized.excludeFromSeo).toBe(true);
   });
 });

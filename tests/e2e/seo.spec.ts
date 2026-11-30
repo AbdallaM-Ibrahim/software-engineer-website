@@ -51,14 +51,15 @@ test.describe("SEO — always on", () => {
     }
   });
 
-  test("llms.txt is served as plain text and omits SEO-excluded projects", async ({
+  test("llms.txt is served as plain text and omits NDA client names", async ({
     request,
   }) => {
     const res = await request.get("/llms.txt");
     expect(res.ok()).toBe(true);
     expect(res.headers()["content-type"]).toContain("text/plain");
-    const body = await res.text();
-    expect(body.toLowerCase()).not.toContain("westbazaar");
+    const body = (await res.text()).toLowerCase();
+    expect(body).not.toContain("westbazaar");
+    expect(body).not.toContain("easygo");
   });
 
   test("sitemap advertises hreflang alternates", async ({ request }) => {
@@ -117,20 +118,22 @@ test.describe("SEO — home", () => {
     expect(types).not.toContain("Review");
     expect(types).not.toContain("AggregateRating");
 
-    // Excluded projects stay out of JSON-LD so Search Console does not link domains.
+    // Anonymized NDA clients never appear in JSON-LD.
     const profilePage = nodes.find((n) => n["@type"] === "ProfilePage");
-    expect(JSON.stringify(profilePage).toLowerCase()).not.toContain(
-      "westbazaar",
-    );
+    const serialized = JSON.stringify(profilePage).toLowerCase();
+    expect(serialized).not.toContain("westbazaar");
+    expect(serialized).not.toContain("easygo");
   });
 
-  test("SEO-excluded project has no outbound link or domain URL in home HTML", async ({
+  test("NDA clients have no name, outbound link, or domain URL in home HTML", async ({
     page,
     request,
   }) => {
     await expect(page.locator('a[href*="westbazaar" i]')).toHaveCount(0);
-    const html = await (await request.get("/")).text();
-    expect(html.toLowerCase()).not.toContain("westbazaar.com");
+    await expect(page.locator('a[href*="easygo" i]')).toHaveCount(0);
+    const html = (await (await request.get("/")).text()).toLowerCase();
+    expect(html).not.toContain("westbazaar");
+    expect(html).not.toContain("easygo");
   });
 
   test("og:image is declared with an absolute URL and dimensions", async ({
@@ -192,18 +195,20 @@ test.describe("SEO — services", () => {
     expect(service.provider["@id"]).toContain("#person");
   });
 
-  test("service landing pages omit SEO-excluded projects", async ({
+  test("service landing pages omit NDA client names and domains", async ({
     request,
   }) => {
     for (const path of [
       "/services/payment-integration",
       "/services/process-automation",
       "/services/web-development",
+      "/services/data-driven-insights",
     ]) {
       const res = await request.get(path);
       if (!res.ok()) continue;
-      const html = await res.text();
-      expect(html.toLowerCase()).not.toContain("westbazaar");
+      const html = (await res.text()).toLowerCase();
+      expect(html).not.toContain("westbazaar");
+      expect(html).not.toContain("easygo");
     }
   });
 });

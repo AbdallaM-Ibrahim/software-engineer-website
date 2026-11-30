@@ -22,9 +22,7 @@ import config from "@payload-config";
 // They match today, but keeping the map explicit means a screenshot rename
 // can't silently detach it from its case study.
 const SCREENSHOTS: { file: string; caseStudySlug: string }[] = [
-  { file: "westbazaar.jpg", caseStudySlug: "westbazaar" },
   { file: "jobsolv.jpg", caseStudySlug: "jobsolv" },
-  { file: "easygo.jpg", caseStudySlug: "easygo" },
 ];
 
 const migrate = async () => {

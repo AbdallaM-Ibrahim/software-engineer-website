@@ -16,6 +16,6 @@ export function caseStudyMetrics(caseStudies: CaseStudy[]): Metric[] {
       value: study.metric!.value!,
       direction: study.metric?.direction,
       label: study.metric?.label,
-      source: study.shortName,
+      source: study.shortName || study.title,
     }));
 }

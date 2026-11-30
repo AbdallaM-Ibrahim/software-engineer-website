@@ -45,10 +45,10 @@
   ],
   "case_studies": [
     {
-      "title": "Westbazaar (Global E-Commerce Platform)",
-      "link": "https://www.westbazaar.com",
+      "title": "Global E-Commerce Platform",
+      "link": null,
       "star_factors": {
-        "situation": "Westbazaar is a global e-commerce platform designed to ship products worldwide, but its growth was severely restricted by a legacy codebase and a rigid, outdated UI/UX. Our inventory expansion was bottlenecked: we were capped at a total catalog of 70,000 items and could only process 200 new product imports per day.",
+        "situation": "A global e-commerce platform designed to ship products worldwide had its growth severely restricted by a legacy codebase and a rigid, outdated UI/UX. Inventory expansion was bottlenecked: the catalog was capped at 70,000 items and could only process 200 new product imports per day.",
         "task": "To unlock the platform's potential, I needed to modernize the system for massive scale. My goals were to drastically increase our daily product import capacity, overhaul the UI/UX for a seamless customer journey, and integrate cryptocurrency payments to better serve our international user base.",
         "action": "- Scaled the Architecture: I overhauled the ingestion pipeline by implementing message queues and dynamic server workers, allowing the system to process data asynchronously.\n- Optimized Data Ingestion: I re-engineered how we handled 3rd-party API rate limits, maximizing our data pull efficiency without hitting throttling blocks.\n- Modernized the Experience: I championed the transition from a clunky interface to a modern, user-friendly UI/UX, removing friction from the buying process.\n- Expanded Payment Options: I integrated Cregis into the checkout flow to enable secure, seamless cryptocurrency transactions.",
         "result": "- Exploded daily product imports from 200 up to 13,000 per day.\n- Expanded the active product catalog to over 400,000+ items.\n- Successfully doubled customer conversion, driving a 100% increase in monthly orders."
@@ -65,10 +65,10 @@
       }
     },
     {
-      "title": "EasyGo Holiday Homes (Property Rental Platform)",
-      "link": "https://easygoholidayhomes.com",
+      "title": "Dubai Property Rental Platform",
+      "link": null,
       "star_factors": {
-        "situation": "EasyGo Holiday Homes, a property rental company preparing to launch their services in Dubai. While the website was functional, the overall user experience felt outdated and sluggish. It also had several pain points: the checkout process was restricted to just credit card payments, and user account management was handled entirely through clunky email threads, creating unnecessary friction for our customers.",
+        "situation": "A property rental company preparing to launch its services in Dubai had a functional website whose overall user experience felt outdated and sluggish. It also had several pain points: the checkout process was restricted to just credit card payments, and user account management was handled entirely through clunky email threads, creating unnecessary friction for customers.",
         "task": "My goal was to completely modernize and streamline the platform. I was tasked with designing a seamless, end-to-end user journey—from the moment a user started browsing properties to selecting a service, making a secure payment, and eventually tracking their past and upcoming reservations in one place.",
         "action": "- Interactive Map Browsing: I designed an intuitive, map-based user flow so clients could visually explore and select properties across Dubai.\n- Flexible Payment Gateways: I overhauled the checkout process by integrating modern, versatile payment options—including Apple Pay, Google Pay, PayPal, and payment links—making it incredibly easy for international travelers to book.\n- User Dashboard: I built out a comprehensive account section where users could easily manage and review their history of previous and upcoming reservations.\n- Content Strategy: I introduced an \"Articles\" section featuring content about the Dubai landscape and local attractions to engage users and build brand authority.",
         "result": "- We achieved a massive 80% increase in user reservations by removing friction from the booking process.\n- The newly added articles section significantly improved the platform's SEO, driving more organic traffic to the site.\n- Because of the smoother, more intuitive experience, we saw a 20% increase in positive customer reviews."

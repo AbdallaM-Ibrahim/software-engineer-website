@@ -15,7 +15,7 @@ US/Europe (remote)**.
 | --- | --- | --- | --- |
 | `/` | Abdalla Mostafa software engineer | senior software engineer, backend developer, Next.js developer | Navigational + brand — someone searching the name (recruiter, referral). Owns the name, feeds the knowledge panel. |
 | `/services` | software engineering services | freelance software engineer, hire a software engineer | Commercial — a buyer comparing what's on offer. Hub page and breadcrumb parent. |
-| `/services/payment-integration` | payment integration developer | Stripe integration, Paymob integration, Apple Pay / Google Pay checkout, payment gateway developer | Commercial, high-intent, lower competition. Strongest proof (EasyGo). **Lead priority.** |
+| `/services/payment-integration` | payment integration developer | Stripe integration, Paymob integration, Apple Pay / Google Pay checkout, payment gateway developer | Commercial, high-intent, lower competition. Strongest proof (Dubai property rental platform, global e-commerce checkout). **Lead priority.** |
 | `/services/process-automation` | process automation developer | workflow automation, internal tools developer, business process automation | Commercial. Concrete proof (high-volume catalog/import pipelines). |
 | `/services/web-development` | web development services | Next.js developer, e-commerce platform developer, full-stack web developer | Commercial, broadest and most saturated — ranks on the long-tail qualifiers, not the head term. |
 | `/services/data-driven-insights` | data-driven insights developer | data science for business, analytics dashboards, decision support tooling | Commercial, lowest volume — ties to the Data Science degree. |

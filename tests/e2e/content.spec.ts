@@ -92,19 +92,20 @@ test.describe("seeded content", () => {
     }
   });
 
-  test("all three case studies render with a screenshot and a metric", async ({
+  test("all three case studies render with visuals and metrics", async ({
     page,
   }) => {
     const work = page.locator("#work");
-    await expect(work).toContainText("Westbazaar");
+    await expect(work).toContainText("Global E-Commerce Platform");
     await expect(work).toContainText("JobSolv");
-    await expect(work).toContainText("EasyGo");
+    await expect(work).toContainText("Dubai Property Rental Platform");
     await expect(work.getByRole("button", { name: /Case study/i })).toHaveCount(
       3,
     );
 
-    // Real screenshots replaced the gradient placeholders.
-    await expect(work.locator("img")).toHaveCount(3);
+    // Public project carries a screenshot; NDA projects show the confidential visual.
+    await expect(work.locator("img")).toHaveCount(1);
+    await expect(work.getByText("Client under NDA")).toHaveCount(2);
     // Each card surfaces its headline number instead of truncated prose.
     await expect(work).toContainText("13,000");
     await expect(work).toContainText("60%");

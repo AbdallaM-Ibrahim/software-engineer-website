@@ -76,6 +76,7 @@ export const en: Dictionary = {
     count: (n) => `${n} case ${n === 1 ? "study" : "studies"}`,
     openCaseStudy: "Case study",
     visit: "Visit",
+    nda: "Client under NDA",
     star: {
       result: "Result",
       situation: "Situation",

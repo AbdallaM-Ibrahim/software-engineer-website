@@ -37,7 +37,7 @@ import { DEFAULT_LOCALE, type Locale } from "@/shared/site";
  *   /admin still update instantly via the tag hook; this only backstops writes
  *   the server never saw.
  */
-export const CACHE_VERSION = "6";
+export const CACHE_VERSION = "7";
 export const CACHE_TTL_SECONDS = 3600;
 
 type Read<T> = (locale: Locale, draft: boolean) => Promise<T>;

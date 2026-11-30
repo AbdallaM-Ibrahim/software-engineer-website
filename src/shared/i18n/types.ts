@@ -83,6 +83,7 @@ export type Dictionary = {
     count: (n: number) => string;
     openCaseStudy: string;
     visit: string;
+    nda: string;
     star: {
       result: string;
       situation: string;
@@ -162,5 +163,6 @@ export type FormStrings = Dictionary["form"];
 export type CaseStudyStrings = {
   openCaseStudy: string;
   visit: string;
+  nda: string;
   star: Dictionary["work"]["star"];
 };

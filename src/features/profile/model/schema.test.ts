@@ -34,8 +34,8 @@ describe("buildProfilePage", () => {
       caseStudies: [
         makeCaseStudy({
           id: "1",
-          shortName: "Westbazaar",
-          link: "https://www.westbazaar.com",
+          shortName: "Confidential Client",
+          link: "https://confidential.example",
           excludeFromSeo: true,
         }),
         makeCaseStudy({

@@ -86,6 +86,7 @@ export const ar: Dictionary = {
           : `${n} دراسات حالة`,
     openCaseStudy: "دراسة الحالة",
     visit: "زيارة الموقع",
+    nda: "تحت اتفاقية سرّية (NDA)",
     star: {
       result: "النتيجة",
       situation: "السياق",

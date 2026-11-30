@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Lock } from "lucide-react";
 
 import { Button } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
@@ -19,6 +19,10 @@ import { asMedia, mediaAlt } from "@/shared/cms/media";
 import type { CaseStudy } from "../model";
 
 const THUMB_SIZES = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw";
+
+// Only public/case-studies/<slug>.jpg files that are actually checked in can
+// serve as static fallbacks — NDA case studies omit screenshots deliberately.
+const STATIC_SCREENSHOT_SLUGS = new Set(["jobsolv"]);
 
 function StarBlock({
   label,
@@ -62,11 +66,14 @@ export function CaseStudyCard({
   t: CaseStudyStrings;
 }) {
   const uploaded = asMedia(study.thumbnail);
-  // Screenshots captured from the live sites live in public/case-studies/.
-  const staticShot = study.slug ? `/case-studies/${study.slug}.jpg` : null;
+  const staticShot =
+    study.slug && STATIC_SCREENSHOT_SLUGS.has(study.slug)
+      ? `/case-studies/${study.slug}.jpg`
+      : null;
   const name = study.shortName || study.title;
   const metric = study.metric;
   const externalLink = study.excludeFromSeo ? null : study.link;
+  const isNda = !externalLink;
   // Uploads and static screenshots both go through next/image now: the CMS
   // host is declared in next.config's remotePatterns, so there is no longer a
   // reason to fall back to a bare <img> that ships no dimensions and shifts the
@@ -87,8 +94,12 @@ export function CaseStudyCard({
               className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="grid h-full w-full place-items-center p-6">
-              <span className="text-muted-foreground text-center font-mono text-sm">
+            <div className="from-muted via-muted/70 to-primary/10 flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br p-6 text-center">
+              <span className="border-foreground/10 bg-background/70 text-muted-foreground inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[0.7rem] tracking-wide backdrop-blur-xs">
+                <Lock className="size-3" aria-hidden="true" />
+                {t.nda}
+              </span>
+              <span className="font-display text-foreground/85 max-w-[18ch] text-base leading-snug font-semibold text-balance">
                 {name}
               </span>
             </div>
@@ -168,6 +179,11 @@ export function CaseStudyCard({
                 {externalLink.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                 <ExternalLink className="size-3.5" />
               </a>
+            </DialogDescription>
+          ) : isNda ? (
+            <DialogDescription className="inline-flex items-center gap-1.5 font-mono text-xs">
+              <Lock className="size-3.5" aria-hidden="true" />
+              {t.nda}
             </DialogDescription>
           ) : null}
         </DialogHeader>

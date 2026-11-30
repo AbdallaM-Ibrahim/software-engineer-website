@@ -22,6 +22,7 @@ export function caseStudyStrings(dict: Dictionary): CaseStudyStrings {
   return {
     openCaseStudy: dict.work.openCaseStudy,
     visit: dict.work.visit,
+    nda: dict.work.nda,
     star: dict.work.star,
   };
 }
