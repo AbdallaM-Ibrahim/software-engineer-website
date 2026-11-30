@@ -56,6 +56,9 @@ test.describe("contact form submission", () => {
 
     // The service pages link here with the intent baked into the URL.
     await page.goto("/?service=payment-integration&type=consultation#contact");
+    await expect(page.getByLabel("What is this about?")).toHaveValue(
+      "consultation",
+    );
 
     const request = page.waitForRequest(
       (req) => req.url().includes("/api/contact") && req.method() === "POST",
